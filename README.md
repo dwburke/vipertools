@@ -5,14 +5,14 @@ A few viper tools to shortcut things I was repeating in my projects.
 # How to get
 
 ```
-go get github.com/dwburke/vipertools
+go get github.com/user/vipertools
 ```
 
 # Examples
 
 ```
 import (
-    "github.com/dwburke/vipertools"
+    "github.com/user/vipertools"
 )
 
 var configPattern string
@@ -42,13 +42,25 @@ err := vipertools.MergeConfigs(config_list)
 ```
 
 ### Merge in all files in a directory:
+
+This is helpful for situations where you would like a separate file for each section of your config, and then merge them all together at app run. 
+For example, you might have a `configs` directory with the following files:
+
 ```
-err := vipertools.ReadDir("/home/dwburke/configs")
+configs/
+├── database.yml
+├── logging.yml
+├── server.yml
+├── telemetry.yml
+```
+
+```
+err := vipertools.ReadDir("/home/user/configs")
 ```
 
 ### Merge all config files for a pattern:
 ```
-err := vipertools.ReadPattern("/home/dwburke/configs/myapp/*.yml")
+err := vipertools.ReadPattern("/home/user/configs/myapp/*.yml")
 ```
 
 ### Read one file in your current directory:
